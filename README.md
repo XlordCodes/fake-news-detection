@@ -10,7 +10,7 @@ accuracy turned out to measure.
 Both earlier versions of this project reported about 99% accuracy. Almost all of
 that came from one string. In ISOT, 99.2% of the real articles contain
 `(Reuters)` and 0.04% of the fake ones do, so a rule that only looks for that
-string scores **0.9956** on the full corpus, better than any model trained on the
+string scores **0.9960** on the full corpus, better than any model trained on the
 text. The models were learning wire-service formatting, not truth.
 
 Two changes follow from that:
@@ -23,7 +23,8 @@ Two changes follow from that:
 
 The honest number is lower. It also does not transfer: on real reporting from BBC,
 the Guardian, NPR, Al Jazeera and The Hindu published in December 2026, years after
-the training data, the models call between 0% and 17% of it Real. This is a style
+the training data, the models call between 0% and 50% of it Real, and the two strongest models on the
+held-out splits call none of it Real. This is a style
 classifier for 2016-17 political news, not a fact checker, and the results table
 below says so.
 
@@ -181,14 +182,15 @@ substring rule and the models is the first thing to look at in the table.
 
 - Removed the first pipeline: six scripts that had been deleted from tracking and
   hidden in `.gitignore`, the single-result template that belonged to them, and
-  1.8 GB of dense pickles built from them.
+  about 1.7 GiB of dense pickles built from them.
 - One text path for training, the CLI and the app. The old code cleaned text one
   way when training and another way when serving, so the scored model and the
   shipped model were different models.
 - `requirements.txt`, pinned, verified by installing into a clean venv and running
-  the quickstart above from a fresh clone.
+  `prepare_data.py`, `train.py`, `predict.py` and `app.py` from a fresh clone.
 - `metrics.json` plus a generated README table, replacing numbers that were never
   recorded anywhere.
-- Gradient boosting replaced by the linear baselines it was hiding. It took about
-  105 seconds to score below random forest.
+- Gradient boosting replaced by the linear baselines it was hiding: it had not
+  finished after two minutes, against 30 to 49 seconds for random forest, and it
+  scored below it.
 - The dataset is ISOT only, with checksums and a documented rebuild.
