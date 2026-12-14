@@ -88,7 +88,12 @@ def predict_all(vectorizer, models, text: str) -> dict:
     for name, model in models.items():
         label = LABELS[int(model.predict(matrix)[0])]
         p_real = None
+        margin = None
         if hasattr(model, "predict_proba"):
             p_real = round(float(model.predict_proba(matrix)[0][1]), 3)
-        results[name] = {"label": label, "p_real": p_real}
+        elif hasattr(model, "decision_function"):
+            # A hinge-loss SVM has no probability; its signed distance to the
+            # boundary is the honest number to show instead.
+            margin = round(float(model.decision_function(matrix)[0]), 3)
+        results[name] = {"label": label, "p_real": p_real, "margin": margin}
     return results

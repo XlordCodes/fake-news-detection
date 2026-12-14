@@ -32,13 +32,13 @@
 
   {% if results %}
   <table>
-    <thead><tr><th>Model</th><th>Verdict</th><th>p(real)</th></tr></thead>
+    <thead><tr><th>Model</th><th>Verdict</th><th>p(real), or margin for the SVM</th></tr></thead>
     <tbody>
       {% for name in results %}
       <tr>
         <td>{{ name }}</td>
         <td class="{{ results[name].label }}">{{ results[name].label }}</td>
-        <td>{% if results[name].p_real is not none %}{{ '%.2f'|format(results[name].p_real) }}{% else %}-{% endif %}</td>
+        <td>{% if results[name].p_real is not none %}{{ '%.2f'|format(results[name].p_real) }}{% elif results[name].margin is not none %}{{ '%+.2f'|format(results[name].margin) }}{% else %}-{% endif %}</td>
       </tr>
       {% endfor %}
     </tbody>
