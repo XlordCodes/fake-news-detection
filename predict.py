@@ -18,7 +18,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text", help="article text to score")
     parser.add_argument("--file", help="read the article from a text file")
-    parser.add_argument("--models-dir", default="models")
+    parser.add_argument("--dataset", default="isot", choices=["isot", "liar"])
+    parser.add_argument("--models-dir")
     args = parser.parse_args()
 
     if args.text:
@@ -30,9 +31,10 @@ def main() -> None:
     if not text.strip():
         raise SystemExit("No text given.")
 
-    vectorizer, models = pipeline.load_bundle(args.models_dir)
+    vectorizer, models = pipeline.load_bundle(args.models_dir or f"models/{args.dataset}")
     results = pipeline.predict_all(vectorizer, models, text)
-    print(f"{len(text.split())} words in, {len(pipeline.prepare_input(text).split())} tokens after cleaning\n")
+    print(f"{args.dataset} model, {len(text.split())} words in, "
+          f"{len(pipeline.prepare_input(text).split())} tokens after cleaning\n")
     for name, result in results.items():
         p_real = "" if result["p_real"] is None else f"  p(real)={result['p_real']:.2f}"
         print(f"{name:22s} {result['label']:5s}{p_real}")

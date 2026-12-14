@@ -1,7 +1,7 @@
-"""Rewrite the results table in README.md from metrics.json.
+"""Rewrite the results block in README.md from metrics.json.
 
-The README table is generated, never typed: run this after train.py and
-ood_check.py so the numbers in the README are the numbers from the last run.
+The README tables are generated, never typed: run this after train.py,
+scripts/diagnose.py and scripts/ood_check.py.
 """
 
 from __future__ import annotations
@@ -14,51 +14,78 @@ METRICS = Path("metrics.json")
 START = "<!-- RESULTS:START -->"
 END = "<!-- RESULTS:END -->"
 
-SPLIT_TITLES = {
-    "random": "Random split (the old setup, kept for comparison)",
-    "temporal": "Later articles held out by date",
-    "topic": "Unseen subject groups held out",
+TITLES = {
+    "isot/random": "ISOT, random 75/25 split (the old setup, kept for comparison)",
+    "isot/temporal": "ISOT, later articles held out by date",
+    "isot/topic": "ISOT, unseen subject groups held out",
+    "liar/official": "LIAR, its own train and test files",
+    "liar/random": "LIAR, all statements pooled, random 75/25",
+    "liar/by_speaker": "LIAR, held out by speaker",
 }
+
+
+def table(split: dict) -> list[str]:
+    lines = ["| Model | Accuracy | Balanced acc | Recall fake | Recall real | F1 | Fit (s) |", "|---|---|---|---|---|---|---|"]
+    for model, r in split["models"].items():
+        lines.append(
+            f"| {model} | {r['accuracy']:.4f} | {r['balanced_accuracy']:.4f} | {r['recall_fake']:.4f} | "
+            f"{r['recall_real']:.4f} | {r['f1']:.4f} | {r['fit_seconds']} |"
+        )
+    probe = split.get("style_probe")
+    if probe:
+        lines.append(
+            f"| *style probe: character 2-4 grams, no words* | *{probe['accuracy']:.4f}* | "
+            f"*{probe['balanced_accuracy']:.4f}* | *{probe['recall_fake']:.4f}* | *{probe['recall_real']:.4f}* | "
+            f"*{probe['f1']:.4f}* | *{probe['fit_seconds']}* |"
+        )
+    for name, r in split.get("baselines", {}).items():
+        lines.append(
+            f"| baseline: {name.replace('_', ' ')} | {r['accuracy']:.4f} | {r['balanced_accuracy']:.4f} | "
+            f"{r['recall_fake']:.4f} | {r['recall_real']:.4f} | {r['f1']:.4f} | - |"
+        )
+    return lines
 
 
 def main() -> None:
     metrics = json.loads(METRICS.read_text())
     lines = []
-    dataset = metrics.get("dataset", {})
-    lines.append(
-        f"{dataset.get('rows_used', 0):,} articles used "
-        f"({dataset.get('label_counts', {}).get('0', 0):,} fake, "
-        f"{dataset.get('label_counts', {}).get('1', 0):,} real), "
-        f"published {dataset.get('date_min', '?')} to {dataset.get('date_max', '?')}."
-    )
-    lines.append("")
 
-    for name, split in metrics.get("splits", {}).items():
-        lines.append(f"**{SPLIT_TITLES.get(name, name)}.** {split['description']}. "
-                     f"{split['rows']['train']:,} train / {split['rows']['test']:,} test rows.")
+    for dataset in ("isot", "liar"):
+        meta = metrics.get("datasets", {}).get(dataset)
+        if not meta:
+            continue
+        counts = meta["label_counts"]
+        extra = ""
+        if meta.get("date_min"):
+            extra = f", published {meta['date_min']} to {meta['date_max']}"
+        if meta.get("speakers"):
+            extra = f", {meta['speakers']} speakers"
+        lines.append(
+            f"**{dataset.upper()}**, {meta['corpus']}: {meta['rows_used']:,} rows "
+            f"({counts.get('0', 0):,} fake, {counts.get('1', 0):,} real{extra})."
+        )
         lines.append("")
-        lines.append("| Model | Accuracy | Balanced acc | Recall fake | Recall real | F1 | Fit (s) |")
-        lines.append("|---|---|---|---|---|---|---|")
-        for model, result in split["models"].items():
-            lines.append(
-                f"| {model} | {result['accuracy']:.4f} | {result['balanced_accuracy']:.4f} | "
-                f"{result['recall_fake']:.4f} | {result['recall_real']:.4f} | {result['f1']:.4f} | "
-                f"{result['fit_seconds']} |"
-            )
-        for base, result in split.get("baselines", {}).items():
-            lines.append(
-                f"| baseline: {base.replace('_', ' ')} | {result['accuracy']:.4f} | "
-                f"{result['balanced_accuracy']:.4f} | {result['recall_fake']:.4f} | "
-                f"{result['recall_real']:.4f} | {result['f1']:.4f} | - |"
-            )
+
+    for key, title in TITLES.items():
+        split = metrics.get("splits", {}).get(key)
+        if not split:
+            continue
+        lines.append(
+            f"**{title}.** {split['description']}. {split['rows']['train']:,} train / "
+            f"{split['rows']['test']:,} test, test {split['test_real_share']:.0%} real."
+        )
+        lines.append("")
+        lines.extend(table(split))
         lines.append("")
 
     ood = metrics.get("out_of_domain")
     if ood:
         calls = ", ".join(f"{k} {v:.0%}" for k, v in ood["accuracy_calling_real"].items())
-        lines.append(f"**Out of domain.** {ood['rows']} real articles from BBC, the Guardian, NPR, "
-                     f"Al Jazeera and The Hindu, published in December 2026, long after the training "
-                     f"data. Share called Real: {calls}.")
+        lines.append(
+            f"**Out of domain.** {ood['rows']} real articles from BBC, the Guardian, NPR, Al Jazeera and The Hindu, "
+            f"published in December 2026, scored with the ISOT models trained on articles before 2017-06-01. "
+            f"Share called Real: {calls}."
+        )
         lines.append("")
 
     block = "\n".join(lines).rstrip()

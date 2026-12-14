@@ -1,13 +1,13 @@
 {
   "splits": {
-    "random": {
+    "isot/random": {
       "description": "random 75/25 split, stratified",
       "rows": {
         "train": 28943,
         "test": 9648
       },
       "test_real_share": 0.5492,
-      "vectorize_seconds": 25.9,
+      "vectorize_seconds": 18.8,
       "models": {
         "logistic_regression": {
           "accuracy": 0.9758,
@@ -63,7 +63,7 @@
           "false_positive": 169,
           "false_negative": 90,
           "true_positive": 5209,
-          "fit_seconds": 48.6
+          "fit_seconds": 43.8
         }
       },
       "baselines": {
@@ -93,7 +93,21 @@
           "false_positive": 4349,
           "false_negative": 0,
           "true_positive": 5299,
-          "note": "call every article Real"
+          "note": "call every item Real"
+        },
+        "always_fake": {
+          "accuracy": 0.4508,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 4349,
+          "false_positive": 0,
+          "false_negative": 5299,
+          "true_positive": 0,
+          "note": "call every item Fake"
         },
         "reuters_substring": {
           "accuracy": 0.9956,
@@ -107,18 +121,453 @@
           "false_positive": 3,
           "false_negative": 39,
           "true_positive": 5260,
-          "note": "predict Real when the raw article contains \"(Reuters)\""
+          "note": "predict Real when the raw text contains \"(Reuters)\""
         }
+      },
+      "style_probe": {
+        "accuracy": 0.9807,
+        "precision": 0.9756,
+        "recall": 0.9896,
+        "f1": 0.9826,
+        "balanced_accuracy": 0.9797,
+        "recall_fake": 0.9699,
+        "recall_real": 0.9896,
+        "true_negative": 4218,
+        "false_positive": 131,
+        "false_negative": 55,
+        "true_positive": 5244,
+        "fit_seconds": 75.8,
+        "note": "character 2-4 grams only: casing, punctuation and typographic shape, no words"
       }
     },
-    "temporal": {
+    "liar/official": {
+      "description": "LIAR's own train and test files (valid held out, unused)",
+      "rows": {
+        "train": 10213,
+        "test": 1260
+      },
+      "test_real_share": 0.5643,
+      "vectorize_seconds": 0.3,
+      "models": {
+        "logistic_regression": {
+          "accuracy": 0.6151,
+          "precision": 0.6323,
+          "recall": 0.7595,
+          "f1": 0.6901,
+          "balanced_accuracy": 0.5938,
+          "recall_fake": 0.4281,
+          "recall_real": 0.7595,
+          "true_negative": 235,
+          "false_positive": 314,
+          "false_negative": 171,
+          "true_positive": 540,
+          "fit_seconds": 0.0
+        },
+        "multinomial_nb": {
+          "accuracy": 0.6,
+          "precision": 0.6114,
+          "recall": 0.7989,
+          "f1": 0.6927,
+          "balanced_accuracy": 0.5707,
+          "recall_fake": 0.3424,
+          "recall_real": 0.7989,
+          "true_negative": 188,
+          "false_positive": 361,
+          "false_negative": 143,
+          "true_positive": 568,
+          "fit_seconds": 0.0
+        },
+        "sgd_hinge": {
+          "accuracy": 0.6063,
+          "precision": 0.6297,
+          "recall": 0.7342,
+          "f1": 0.6779,
+          "balanced_accuracy": 0.5875,
+          "recall_fake": 0.4408,
+          "recall_real": 0.7342,
+          "true_negative": 242,
+          "false_positive": 307,
+          "false_negative": 189,
+          "true_positive": 522,
+          "fit_seconds": 0.0
+        },
+        "random_forest": {
+          "accuracy": 0.6,
+          "precision": 0.6164,
+          "recall": 0.7707,
+          "f1": 0.685,
+          "balanced_accuracy": 0.5748,
+          "recall_fake": 0.3789,
+          "recall_real": 0.7707,
+          "true_negative": 208,
+          "false_positive": 341,
+          "false_negative": 163,
+          "true_positive": 548,
+          "fit_seconds": 8.5
+        }
+      },
+      "baselines": {
+        "majority_class": {
+          "accuracy": 0.5643,
+          "precision": 0.5643,
+          "recall": 1.0,
+          "f1": 0.7215,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 0.0,
+          "recall_real": 1.0,
+          "true_negative": 0,
+          "false_positive": 549,
+          "false_negative": 0,
+          "true_positive": 711,
+          "note": "always predict label 1"
+        },
+        "always_real": {
+          "accuracy": 0.5643,
+          "precision": 0.5643,
+          "recall": 1.0,
+          "f1": 0.7215,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 0.0,
+          "recall_real": 1.0,
+          "true_negative": 0,
+          "false_positive": 549,
+          "false_negative": 0,
+          "true_positive": 711,
+          "note": "call every item Real"
+        },
+        "always_fake": {
+          "accuracy": 0.4357,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 549,
+          "false_positive": 0,
+          "false_negative": 711,
+          "true_positive": 0,
+          "note": "call every item Fake"
+        },
+        "reuters_substring": {
+          "accuracy": 0.4357,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 549,
+          "false_positive": 0,
+          "false_negative": 711,
+          "true_positive": 0,
+          "note": "predict Real when the raw text contains \"(Reuters)\""
+        }
+      },
+      "style_probe": {
+        "accuracy": 0.6278,
+        "precision": 0.644,
+        "recall": 0.7609,
+        "f1": 0.6976,
+        "balanced_accuracy": 0.6081,
+        "recall_fake": 0.4554,
+        "recall_real": 0.7609,
+        "true_negative": 250,
+        "false_positive": 299,
+        "false_negative": 170,
+        "true_positive": 541,
+        "fit_seconds": 1.3,
+        "note": "character 2-4 grams only: casing, punctuation and typographic shape, no words"
+      }
+    },
+    "liar/random": {
+      "description": "all statements pooled, 75/25 stratified",
+      "rows": {
+        "train": 9566,
+        "test": 3189
+      },
+      "test_real_share": 0.5582,
+      "vectorize_seconds": 0.3,
+      "models": {
+        "logistic_regression": {
+          "accuracy": 0.6055,
+          "precision": 0.6237,
+          "recall": 0.7393,
+          "f1": 0.6766,
+          "balanced_accuracy": 0.5879,
+          "recall_fake": 0.4365,
+          "recall_real": 0.7393,
+          "true_negative": 615,
+          "false_positive": 794,
+          "false_negative": 464,
+          "true_positive": 1316,
+          "fit_seconds": 0.0
+        },
+        "multinomial_nb": {
+          "accuracy": 0.6124,
+          "precision": 0.6197,
+          "recall": 0.791,
+          "f1": 0.695,
+          "balanced_accuracy": 0.5889,
+          "recall_fake": 0.3868,
+          "recall_real": 0.791,
+          "true_negative": 545,
+          "false_positive": 864,
+          "false_negative": 372,
+          "true_positive": 1408,
+          "fit_seconds": 0.0
+        },
+        "sgd_hinge": {
+          "accuracy": 0.6002,
+          "precision": 0.6246,
+          "recall": 0.7112,
+          "f1": 0.6651,
+          "balanced_accuracy": 0.5856,
+          "recall_fake": 0.4599,
+          "recall_real": 0.7112,
+          "true_negative": 648,
+          "false_positive": 761,
+          "false_negative": 514,
+          "true_positive": 1266,
+          "fit_seconds": 0.0
+        },
+        "random_forest": {
+          "accuracy": 0.6071,
+          "precision": 0.6235,
+          "recall": 0.7472,
+          "f1": 0.6798,
+          "balanced_accuracy": 0.5886,
+          "recall_fake": 0.4301,
+          "recall_real": 0.7472,
+          "true_negative": 606,
+          "false_positive": 803,
+          "false_negative": 450,
+          "true_positive": 1330,
+          "fit_seconds": 8.0
+        }
+      },
+      "baselines": {
+        "majority_class": {
+          "accuracy": 0.5582,
+          "precision": 0.5582,
+          "recall": 1.0,
+          "f1": 0.7164,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 0.0,
+          "recall_real": 1.0,
+          "true_negative": 0,
+          "false_positive": 1409,
+          "false_negative": 0,
+          "true_positive": 1780,
+          "note": "always predict label 1"
+        },
+        "always_real": {
+          "accuracy": 0.5582,
+          "precision": 0.5582,
+          "recall": 1.0,
+          "f1": 0.7164,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 0.0,
+          "recall_real": 1.0,
+          "true_negative": 0,
+          "false_positive": 1409,
+          "false_negative": 0,
+          "true_positive": 1780,
+          "note": "call every item Real"
+        },
+        "always_fake": {
+          "accuracy": 0.4418,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 1409,
+          "false_positive": 0,
+          "false_negative": 1780,
+          "true_positive": 0,
+          "note": "call every item Fake"
+        },
+        "reuters_substring": {
+          "accuracy": 0.4418,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 1409,
+          "false_positive": 0,
+          "false_negative": 1780,
+          "true_positive": 0,
+          "note": "predict Real when the raw text contains \"(Reuters)\""
+        }
+      },
+      "style_probe": {
+        "accuracy": 0.613,
+        "precision": 0.6329,
+        "recall": 0.7303,
+        "f1": 0.6781,
+        "balanced_accuracy": 0.5976,
+        "recall_fake": 0.4649,
+        "recall_real": 0.7303,
+        "true_negative": 655,
+        "false_positive": 754,
+        "false_negative": 480,
+        "true_positive": 1300,
+        "fit_seconds": 1.3,
+        "note": "character 2-4 grams only: casing, punctuation and typographic shape, no words"
+      }
+    },
+    "liar/by_speaker": {
+      "description": "held out by speaker: no speaker appears in both sides",
+      "rows": {
+        "train": 8683,
+        "test": 4072
+      },
+      "test_real_share": 0.5754,
+      "vectorize_seconds": 0.3,
+      "models": {
+        "logistic_regression": {
+          "accuracy": 0.5884,
+          "precision": 0.6293,
+          "recall": 0.6927,
+          "f1": 0.6595,
+          "balanced_accuracy": 0.5699,
+          "recall_fake": 0.4471,
+          "recall_real": 0.6927,
+          "true_negative": 773,
+          "false_positive": 956,
+          "false_negative": 720,
+          "true_positive": 1623,
+          "fit_seconds": 0.0
+        },
+        "multinomial_nb": {
+          "accuracy": 0.5899,
+          "precision": 0.6207,
+          "recall": 0.7384,
+          "f1": 0.6745,
+          "balanced_accuracy": 0.5635,
+          "recall_fake": 0.3887,
+          "recall_real": 0.7384,
+          "true_negative": 672,
+          "false_positive": 1057,
+          "false_negative": 613,
+          "true_positive": 1730,
+          "fit_seconds": 0.0
+        },
+        "sgd_hinge": {
+          "accuracy": 0.582,
+          "precision": 0.628,
+          "recall": 0.6709,
+          "f1": 0.6488,
+          "balanced_accuracy": 0.5662,
+          "recall_fake": 0.4615,
+          "recall_real": 0.6709,
+          "true_negative": 798,
+          "false_positive": 931,
+          "false_negative": 771,
+          "true_positive": 1572,
+          "fit_seconds": 0.0
+        },
+        "random_forest": {
+          "accuracy": 0.572,
+          "precision": 0.6126,
+          "recall": 0.6965,
+          "f1": 0.6519,
+          "balanced_accuracy": 0.5498,
+          "recall_fake": 0.4031,
+          "recall_real": 0.6965,
+          "true_negative": 697,
+          "false_positive": 1032,
+          "false_negative": 711,
+          "true_positive": 1632,
+          "fit_seconds": 6.8
+        }
+      },
+      "baselines": {
+        "majority_class": {
+          "accuracy": 0.5754,
+          "precision": 0.5754,
+          "recall": 1.0,
+          "f1": 0.7305,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 0.0,
+          "recall_real": 1.0,
+          "true_negative": 0,
+          "false_positive": 1729,
+          "false_negative": 0,
+          "true_positive": 2343,
+          "note": "always predict label 1"
+        },
+        "always_real": {
+          "accuracy": 0.5754,
+          "precision": 0.5754,
+          "recall": 1.0,
+          "f1": 0.7305,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 0.0,
+          "recall_real": 1.0,
+          "true_negative": 0,
+          "false_positive": 1729,
+          "false_negative": 0,
+          "true_positive": 2343,
+          "note": "call every item Real"
+        },
+        "always_fake": {
+          "accuracy": 0.4246,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 1729,
+          "false_positive": 0,
+          "false_negative": 2343,
+          "true_positive": 0,
+          "note": "call every item Fake"
+        },
+        "reuters_substring": {
+          "accuracy": 0.4246,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 1729,
+          "false_positive": 0,
+          "false_negative": 2343,
+          "true_positive": 0,
+          "note": "predict Real when the raw text contains \"(Reuters)\""
+        }
+      },
+      "style_probe": {
+        "accuracy": 0.5941,
+        "precision": 0.6354,
+        "recall": 0.691,
+        "f1": 0.662,
+        "balanced_accuracy": 0.5768,
+        "recall_fake": 0.4627,
+        "recall_real": 0.691,
+        "true_negative": 800,
+        "false_positive": 929,
+        "false_negative": 724,
+        "true_positive": 1619,
+        "fit_seconds": 1.4,
+        "note": "character 2-4 grams only: casing, punctuation and typographic shape, no words"
+      }
+    },
+    "isot/temporal": {
       "description": "train before 2017-06-01, test on 2017-06-01 and after",
       "rows": {
         "train": 21830,
         "test": 16760
       },
       "test_real_share": 0.8024,
-      "vectorize_seconds": 25.4,
+      "vectorize_seconds": 18.7,
       "models": {
         "logistic_regression": {
           "accuracy": 0.9076,
@@ -132,7 +581,7 @@
           "false_positive": 78,
           "false_negative": 1471,
           "true_positive": 11977,
-          "fit_seconds": 0.3
+          "fit_seconds": 0.2
         },
         "multinomial_nb": {
           "accuracy": 0.8692,
@@ -160,7 +609,7 @@
           "false_positive": 72,
           "false_negative": 1048,
           "true_positive": 12400,
-          "fit_seconds": 0.1
+          "fit_seconds": 0.0
         },
         "random_forest": {
           "accuracy": 0.8221,
@@ -174,7 +623,7 @@
           "false_positive": 69,
           "false_negative": 2912,
           "true_positive": 10536,
-          "fit_seconds": 29.6
+          "fit_seconds": 26.9
         }
       },
       "baselines": {
@@ -204,7 +653,21 @@
           "false_positive": 3312,
           "false_negative": 0,
           "true_positive": 13448,
-          "note": "call every article Real"
+          "note": "call every item Real"
+        },
+        "always_fake": {
+          "accuracy": 0.1976,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 3312,
+          "false_positive": 0,
+          "false_negative": 13448,
+          "true_positive": 0,
+          "note": "call every item Fake"
         },
         "reuters_substring": {
           "accuracy": 0.9942,
@@ -218,18 +681,18 @@
           "false_positive": 1,
           "false_negative": 97,
           "true_positive": 13351,
-          "note": "predict Real when the raw article contains \"(Reuters)\""
+          "note": "predict Real when the raw text contains \"(Reuters)\""
         }
       }
     },
-    "topic": {
-      "description": "train and test on disjoint subject groups: left-news, Middle-east, US_News, worldnews",
+    "isot/topic": {
+      "description": "train and test on disjoint subject groups",
       "rows": {
         "train": 27149,
         "test": 11442
       },
       "test_real_share": 0.8722,
-      "vectorize_seconds": 25.5,
+      "vectorize_seconds": 18.5,
       "models": {
         "logistic_regression": {
           "accuracy": 0.9218,
@@ -243,7 +706,7 @@
           "false_positive": 59,
           "false_negative": 836,
           "true_positive": 9144,
-          "fit_seconds": 0.2
+          "fit_seconds": 0.1
         },
         "multinomial_nb": {
           "accuracy": 0.8761,
@@ -285,7 +748,7 @@
           "false_positive": 66,
           "false_negative": 1787,
           "true_positive": 8193,
-          "fit_seconds": 42.3
+          "fit_seconds": 38.7
         }
       },
       "baselines": {
@@ -315,7 +778,21 @@
           "false_positive": 1462,
           "false_negative": 0,
           "true_positive": 9980,
-          "note": "call every article Real"
+          "note": "call every item Real"
+        },
+        "always_fake": {
+          "accuracy": 0.1278,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "recall_fake": 1.0,
+          "recall_real": 0.0,
+          "true_negative": 1462,
+          "false_positive": 0,
+          "false_negative": 9980,
+          "true_positive": 0,
+          "note": "call every item Fake"
         },
         "reuters_substring": {
           "accuracy": 0.9988,
@@ -329,21 +806,10 @@
           "false_positive": 0,
           "false_negative": 14,
           "true_positive": 9966,
-          "note": "predict Real when the raw article contains \"(Reuters)\""
+          "note": "predict Real when the raw text contains \"(Reuters)\""
         }
       }
     }
-  },
-  "dataset": {
-    "corpus": "ISOT fake and real news",
-    "rows_used": 38591,
-    "label_counts": {
-      "0": 17396,
-      "1": 21195
-    },
-    "date_min": "2015-03-31",
-    "date_max": "2018-02-19",
-    "rows_without_date": 1
   },
   "settings": {
     "seed": 42,
@@ -356,7 +822,107 @@
     "scikit_learn": "1.7.2",
     "pandas": "2.3.3"
   },
-  "generated_at": "2026-12-14T07:39:56+00:00",
+  "generated_at": "2026-12-14T08:20:01+00:00",
+  "datasets": {
+    "isot": {
+      "corpus": "ISOT fake and real news (real class is Reuters wire copy)",
+      "path": "data/processed.csv",
+      "rows_used": 38591,
+      "label_counts": {
+        "0": 17396,
+        "1": 21195
+      },
+      "date_min": "2015-03-31",
+      "date_max": "2018-02-19"
+    },
+    "liar": {
+      "corpus": "LIAR (PolitiFact-checked statements, ACL 2017)",
+      "path": "data/liar.csv",
+      "rows_used": 12755,
+      "label_counts": {
+        "0": 5636,
+        "1": 7119
+      },
+      "speakers": 3308
+    }
+  },
+  "diagnosis": {
+    "isot": {
+      "subject_only_rule_accuracy": 1.0,
+      "subject_labels": {
+        "News": [
+          0
+        ],
+        "politics": [
+          0
+        ],
+        "Government News": [
+          0
+        ],
+        "left-news": [
+          0
+        ],
+        "US_News": [
+          0
+        ],
+        "politicsNews": [
+          1
+        ],
+        "worldnews": [
+          1
+        ]
+      },
+      "date_month_rule_accuracy": 0.7166,
+      "fake_share_by_year": {
+        "2015": 0.0,
+        "2016": 0.338,
+        "2017": 0.714,
+        "2018": 0.0
+      },
+      "top_fake_tokens": [
+        "just",
+        "image",
+        "gop",
+        "hillary",
+        "images",
+        "mr",
+        "video",
+        "breaking",
+        "watch",
+        "like",
+        "wire",
+        "america",
+        "rep",
+        "didn",
+        "sen"
+      ],
+      "top_real_tokens": [
+        "said",
+        "washington",
+        "wednesday",
+        "tuesday",
+        "thursday",
+        "friday",
+        "monday",
+        "republican",
+        "nov",
+        "presidential",
+        "comment",
+        "reporters",
+        "minister",
+        "london",
+        "democratic"
+      ],
+      "publishing_artefact_share": {
+        "featured image": 0.2114,
+        "image via": 0.1625,
+        "read more": 0.0446,
+        "21st century wire": 0.0163,
+        "infowars": 0.0026
+      },
+      "repeated_first_70_chars": 364
+    }
+  },
   "out_of_domain": {
     "note": "real reporting from non-wire outlets, published after the training data; every row is Real",
     "rows": 6,

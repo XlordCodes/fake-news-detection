@@ -10,7 +10,7 @@ from flask import Flask, render_template, request
 import pipeline
 
 app = Flask(__name__)
-VECTORIZER, MODELS = pipeline.load_bundle("models")
+VECTORIZER, MODELS = pipeline.load_bundle("models/isot")
 
 
 @app.route("/", methods=["GET", "POST"])

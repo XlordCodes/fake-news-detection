@@ -23,7 +23,7 @@ METRICS = Path("metrics.json")
 
 def main() -> None:
     data = pd.read_csv(OOD)
-    vectorizer, models = pipeline.load_bundle("models")
+    vectorizer, models = pipeline.load_bundle("models/isot")
     rows = []
     correct = {name: 0 for name in models}
     for record in data.itertuples():
