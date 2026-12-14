@@ -1,8 +1,8 @@
 # Fake news detection: the corpus was the model
 
 This started as a fake news classifier that scored 99%. It was not detecting fake
-news. It was detecting Reuters. This repo now proves that, and then measures what
-is left when the publisher is taken out of the label.
+news. It was detecting Reuters. This repo measures what is left when the publisher
+is taken out of the label.
 
 ## The finding
 
@@ -38,15 +38,14 @@ fact-checked by PolitiFact. Both classes are statements by the same 3,308 speake
 in the same venues, and the label comes from the fact checker, not from who
 published it. The same pipeline, the same models, the same cleaning run on it.
 
-The honest result: **0.6151 accuracy against a 0.5643 always-real baseline** on
+The result: **0.6151 accuracy against a 0.5643 always-real baseline** on
 LIAR's own test files, and **0.5884 against 0.5754** when no speaker appears in
 both halves of the split. Five points of signal, one point of it when the model has
 to generalise to speakers it has never seen. The character-shape probe still
 matches or beats the word model at 0.6278, so most of what is left is style too.
 
-That is the result. A bag-of-words model at this scale finds a little credibility
-signal in the text and no more, and saying so is worth more than a 0.99 that came
-from a dateline.
+A bag-of-words model at this scale finds a little credibility signal in the text
+and no more.
 
 ## Results
 
@@ -230,7 +229,7 @@ that is the reason the second corpus exists.
 ## Limitations
 
 - LIAR statements are short claims, not articles. A model trained on them does not
-  transfer to scoring a news article, and nothing here claims it does.
+  transfer to scoring a news article.
 - The binary collapse treats "half-true" as true. It is a choice, not a fact, and
   the six-way labels are kept so it can be changed.
 - Both corpora are US politics. Nothing here transfers to other languages, outlets
@@ -240,7 +239,7 @@ that is the reason the second corpus exists.
   sourcing and claim structure, not term counts.
 - The Flask page serves the ISOT models, because that is the article demo, and it
   says on the page that it detects wire style rather than truth.
-- No licence file on the code. Add one before anyone else reuses it.
+- The code has no licence file, so it is not licensed for reuse.
 
 ## What changed in this rewrite
 
