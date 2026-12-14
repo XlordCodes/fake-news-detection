@@ -37,7 +37,7 @@ def main() -> None:
           f"{len(pipeline.prepare_input(text).split())} tokens after cleaning\n")
     for name, result in results.items():
         p_real = "" if result["p_real"] is None else f"  p(real)={result['p_real']:.2f}"
-        print(f"{name:22s} {result['label']:5s}{p_real}")
+        print(f"{pipeline.display_name(name):20s} {result['label']:5s}{p_real}")
     if args.dataset == "liar":
         print("\nA bag-of-words model on short claims: expect about 0.6 accuracy. See the README.")
     else:

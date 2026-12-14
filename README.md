@@ -237,8 +237,8 @@ that is the reason the second corpus exists.
 - Bag-of-words at this scale finds about five points over a trivial rule on LIAR,
   one point when speakers are held out. Anything better needs features that model
   sourcing and claim structure, not term counts.
-- The Flask page serves the ISOT models, because that is the article demo, and it
-  says on the page that it detects wire style rather than truth.
+- The Flask page serves the ISOT models, because that is the article demo. What
+  they measure is documented here rather than on the page.
 - The code has no licence file, so it is not licensed for reuse.
 
 ## What changed in this rewrite

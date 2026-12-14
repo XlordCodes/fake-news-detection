@@ -21,7 +21,7 @@ def index():
         text = (request.form.get("news") or "").strip()
         if text:
             results = pipeline.predict_all(VECTORIZER, MODELS, text)
-    return render_template("index.html", text=text, results=results, model_names=list(MODELS))
+    return render_template("index.html", text=text, results=results, names=pipeline.display_name)
 
 
 if __name__ == "__main__":

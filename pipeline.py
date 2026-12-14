@@ -27,6 +27,18 @@ MODEL_NAMES = (
 
 LABELS = {0: "Fake", 1: "Real"}
 
+# What the page and the CLI call each model.
+DISPLAY_NAMES = {
+    "logistic_regression": "Logistic regression",
+    "multinomial_nb": "Naive Bayes",
+    "sgd_hinge": "Linear SVM",
+    "random_forest": "Random forest",
+}
+
+
+def display_name(name: str) -> str:
+    return DISPLAY_NAMES.get(name, name)
+
 
 def strip_wire_marks(text: str) -> str:
     """Remove the wire-service fingerprints from an article.

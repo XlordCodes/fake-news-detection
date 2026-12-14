@@ -5,23 +5,21 @@
   <title>Fake news detector</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; padding: 0 1rem; color: #222; }
-    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
-    .caveat { background: #fff8e1; border: 1px solid #e6cf8b; padding: 0.75rem 1rem; font-size: 0.9rem; line-height: 1.45; }
-    textarea { width: 100%; height: 12rem; padding: 0.6rem; font-size: 0.95rem; box-sizing: border-box; margin-top: 1rem; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.15rem; }
+    .subtitle { margin-top: 0; color: #666; font-size: 0.9rem; }
+    textarea { width: 100%; height: 12rem; padding: 0.6rem; font-size: 0.95rem; box-sizing: border-box; margin-top: 0.8rem; }
     button { margin-top: 0.6rem; padding: 0.5rem 1.1rem; font-size: 0.95rem; cursor: pointer; }
     table { border-collapse: collapse; margin-top: 1.5rem; width: 100%; }
     th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #ddd; font-size: 0.95rem; }
     .Fake { color: #a11; font-weight: 600; }
     .Real { color: #165; font-weight: 600; }
-    footer { margin-top: 2rem; font-size: 0.8rem; color: #666; }
+    .note { margin-top: 0.5rem; font-size: 0.8rem; color: #666; }
   </style>
 </head>
 <body>
   <h1>Fake news detector</h1>
-  <div class="caveat">
-    Trained on the ISOT corpus. It picks up wire formatting and topic vocabulary
-    rather than fact.
-  </div>
+  <p class="subtitle">Four classifiers trained on the ISOT corpus.</p>
+
   <form method="POST">
     <label for="news">Paste an article</label>
     <textarea id="news" name="news" required>{{ text }}</textarea>
@@ -30,19 +28,18 @@
 
   {% if results %}
   <table>
-    <thead><tr><th>Model</th><th>Verdict</th><th>p(real), or margin for the SVM</th></tr></thead>
+    <thead><tr><th>Model</th><th>Verdict</th><th>Confidence</th></tr></thead>
     <tbody>
       {% for name in results %}
       <tr>
-        <td>{{ name }}</td>
+        <td>{{ names(name) }}</td>
         <td class="{{ results[name].label }}">{{ results[name].label }}</td>
         <td>{% if results[name].p_real is not none %}{{ '%.2f'|format(results[name].p_real) }}{% elif results[name].margin is not none %}{{ '%+.2f'|format(results[name].margin) }}{% else %}-{% endif %}</td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
+  <p class="note">Linear SVM has no probability, so its column is a margin: negative leans Fake.</p>
   {% endif %}
-
-  <footer>{{ model_names|length }} models, one TF-IDF vectoriser, seed 42.</footer>
 </body>
 </html>
