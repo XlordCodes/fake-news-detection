@@ -1,7 +1,6 @@
 """Train and evaluate the classifiers.
 
     python train.py --dataset isot --splits random temporal topic --style-probe
-    python train.py --dataset liar --splits official random by_speaker --style-probe
 
 Results merge into metrics.json under "splits" as "<dataset>/<split>", and that
 file is the only source for the numbers in the README. --style-probe also trains
@@ -25,7 +24,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, SGDClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
-from sklearn.model_selection import GroupShuffleSplit, train_test_split
+from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 
 import pipeline
@@ -40,13 +39,7 @@ DATASETS = {
         "path": "data/processed.csv",
         "text": "text",
         "splits": ("random", "temporal", "topic"),
-        "corpus": "ISOT fake and real news (real class is Reuters wire copy)",
-    },
-    "liar": {
-        "path": "data/liar.csv",
-        "text": "statement",
-        "splits": ("official", "random", "by_speaker"),
-        "corpus": "LIAR (PolitiFact-checked statements, ACL 2017)",
+        "corpus": "fake and real news dataset, real class is Reuters wire copy",
     },
 }
 
@@ -74,25 +67,6 @@ def make_split(data: pd.DataFrame, dataset: str, name: str):
         if name == "topic":
             mask = data["subject"].isin(TOPIC_TEST_SUBJECTS)
             return train_and_test(data[~mask], data[mask], "train and test on disjoint subject groups")
-    else:
-        if name == "official":
-            train = data[data["split"] == "train"]
-            test = data[data["split"] == "test"]
-            return train, test, "LIAR's own train and test files (valid held out, unused)"
-        if name == "random":
-            train, test = train_test_split(data, test_size=0.25, stratify=data["label"], random_state=SEED)
-            return train, test, "all statements pooled, 75/25 stratified"
-        if name == "by_speaker":
-            # A few statements have no speaker recorded; give each one its own
-            # group so they cannot leak into the other side of the split.
-            groups = data["speaker"].where(data["speaker"].notna(), "unknown-" + data["id"].astype(str))
-            splitter = GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=SEED)
-            train_idx, test_idx = next(splitter.split(data, groups=groups))
-            return (
-                data.iloc[train_idx],
-                data.iloc[test_idx],
-                "held out by speaker: no speaker appears in both sides",
-            )
     raise SystemExit(f"Unknown split {name!r} for dataset {dataset!r}")
 
 
@@ -228,7 +202,7 @@ def main() -> None:
     data_path = Path(args.data or spec["path"])
     if not data_path.exists():
         raise SystemExit(
-            f"Missing {data_path}. Run scripts/prepare_data.py (ISOT) or scripts/prepare_liar.py (LIAR) first."
+            f"Missing {data_path}. Run `python scripts/prepare_data.py --download` first."
         )
     data = pd.read_csv(data_path, parse_dates=["date"] if "date" in pd.read_csv(data_path, nrows=0).columns else None)
     data = data.dropna(subset=["label"]).reset_index(drop=True)
@@ -272,8 +246,6 @@ def main() -> None:
     if "date" in data.columns:
         meta["date_min"] = str(data["date"].min())[:10]
         meta["date_max"] = str(data["date"].max())[:10]
-    if "speaker" in data.columns:
-        meta["speakers"] = int(data["speaker"].nunique())
     metrics.setdefault("datasets", {})[args.dataset] = meta
 
     metrics["settings"] = {

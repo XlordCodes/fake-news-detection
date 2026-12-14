@@ -18,7 +18,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text", help="article text to score")
     parser.add_argument("--file", help="read the article from a text file")
-    parser.add_argument("--dataset", default="isot", choices=["isot", "liar"])
+    parser.add_argument("--dataset", default="isot", help="which saved bundle in models/ to load")
     parser.add_argument("--models-dir")
     args = parser.parse_args()
 
@@ -38,10 +38,7 @@ def main() -> None:
     for name, result in results.items():
         p_real = "" if result["p_real"] is None else f"  p(real)={result['p_real']:.2f}"
         print(f"{pipeline.display_name(name):20s} {result['label']:5s}{p_real}")
-    if args.dataset == "liar":
-        print("\nA bag-of-words model on short claims: expect about 0.6 accuracy. See the README.")
-    else:
-        print("\nThis scores wire-service and topic style, not truth. See the README.")
+    print("\nSee the README for what these scores mean.")
 
 
 if __name__ == "__main__":

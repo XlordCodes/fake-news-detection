@@ -1,7 +1,6 @@
 # Datasets and model artifacts are rebuilt, not committed.
 data/raw/
 data/processed.csv
-data/liar.csv
 models/
 *.pkl
 

@@ -37,16 +37,14 @@ python predict.py --text "paste an article here"
 No download needed for a smoke test:
 `python train.py --dataset isot --data data/sample.csv --splits random --models logistic_regression --save-models`.
 
-The diagnosis scripts and the second corpus are described further down.
+The diagnosis scripts are described further down.
 
 ## Results
 
 <!-- RESULTS:START -->
-**ISOT**, ISOT fake and real news (real class is Reuters wire copy): 38,591 rows (17,396 fake, 21,195 real, published 2015-03-31 to 2018-02-19).
+**ISOT**, fake and real news dataset, real class is Reuters wire copy: 38,591 rows (17,396 fake, 21,195 real, published 2015-03-31 to 2018-02-19).
 
-**LIAR**, LIAR (PolitiFact-checked statements, ACL 2017): 12,755 rows (5,636 fake, 7,119 real, 3308 speakers).
-
-**ISOT, random 75/25 split (the old setup, kept for comparison).** random 75/25 split, stratified. 28,943 train / 9,648 test, test 55% real.
+**ISOT, random 75/25 split.** random 75/25 split, stratified. 28,943 train / 9,648 test, test 55% real.
 
 | Model | Accuracy | Balanced acc | Recall fake | Recall real | F1 | Fit (s) |
 |---|---|---|---|---|---|---|
@@ -86,48 +84,6 @@ The diagnosis scripts and the second corpus are described further down.
 | baseline: always fake | 0.1278 | 0.5000 | 1.0000 | 0.0000 | 0.0000 | - |
 | baseline: reuters substring | 0.9988 | 0.9993 | 1.0000 | 0.9986 | 0.9993 | - |
 
-**LIAR, its own train and test files.** LIAR's own train and test files (valid held out, unused). 10,213 train / 1,260 test, test 56% real.
-
-| Model | Accuracy | Balanced acc | Recall fake | Recall real | F1 | Fit (s) |
-|---|---|---|---|---|---|---|
-| logistic_regression | 0.6151 | 0.5938 | 0.4281 | 0.7595 | 0.6901 | 0.0 |
-| multinomial_nb | 0.6000 | 0.5707 | 0.3424 | 0.7989 | 0.6927 | 0.0 |
-| sgd_hinge | 0.6063 | 0.5875 | 0.4408 | 0.7342 | 0.6779 | 0.0 |
-| random_forest | 0.6000 | 0.5748 | 0.3789 | 0.7707 | 0.6850 | 8.5 |
-| *style probe: character 2-4 grams, no words* | *0.6278* | *0.6081* | *0.4554* | *0.7609* | *0.6976* | *1.3* |
-| baseline: majority class | 0.5643 | 0.5000 | 0.0000 | 1.0000 | 0.7215 | - |
-| baseline: always real | 0.5643 | 0.5000 | 0.0000 | 1.0000 | 0.7215 | - |
-| baseline: always fake | 0.4357 | 0.5000 | 1.0000 | 0.0000 | 0.0000 | - |
-| baseline: reuters substring | 0.4357 | 0.5000 | 1.0000 | 0.0000 | 0.0000 | - |
-
-**LIAR, all statements pooled, random 75/25.** all statements pooled, 75/25 stratified. 9,566 train / 3,189 test, test 56% real.
-
-| Model | Accuracy | Balanced acc | Recall fake | Recall real | F1 | Fit (s) |
-|---|---|---|---|---|---|---|
-| logistic_regression | 0.6055 | 0.5879 | 0.4365 | 0.7393 | 0.6766 | 0.0 |
-| multinomial_nb | 0.6124 | 0.5889 | 0.3868 | 0.7910 | 0.6950 | 0.0 |
-| sgd_hinge | 0.6002 | 0.5856 | 0.4599 | 0.7112 | 0.6651 | 0.0 |
-| random_forest | 0.6071 | 0.5886 | 0.4301 | 0.7472 | 0.6798 | 8.0 |
-| *style probe: character 2-4 grams, no words* | *0.6130* | *0.5976* | *0.4649* | *0.7303* | *0.6781* | *1.3* |
-| baseline: majority class | 0.5582 | 0.5000 | 0.0000 | 1.0000 | 0.7164 | - |
-| baseline: always real | 0.5582 | 0.5000 | 0.0000 | 1.0000 | 0.7164 | - |
-| baseline: always fake | 0.4418 | 0.5000 | 1.0000 | 0.0000 | 0.0000 | - |
-| baseline: reuters substring | 0.4418 | 0.5000 | 1.0000 | 0.0000 | 0.0000 | - |
-
-**LIAR, held out by speaker.** held out by speaker: no speaker appears in both sides. 8,683 train / 4,072 test, test 58% real.
-
-| Model | Accuracy | Balanced acc | Recall fake | Recall real | F1 | Fit (s) |
-|---|---|---|---|---|---|---|
-| logistic_regression | 0.5884 | 0.5699 | 0.4471 | 0.6927 | 0.6595 | 0.0 |
-| multinomial_nb | 0.5899 | 0.5635 | 0.3887 | 0.7384 | 0.6745 | 0.0 |
-| sgd_hinge | 0.5820 | 0.5662 | 0.4615 | 0.6709 | 0.6488 | 0.0 |
-| random_forest | 0.5720 | 0.5498 | 0.4031 | 0.6965 | 0.6519 | 6.8 |
-| *style probe: character 2-4 grams, no words* | *0.5941* | *0.5768* | *0.4627* | *0.6910* | *0.6620* | *1.4* |
-| baseline: majority class | 0.5754 | 0.5000 | 0.0000 | 1.0000 | 0.7305 | - |
-| baseline: always real | 0.5754 | 0.5000 | 0.0000 | 1.0000 | 0.7305 | - |
-| baseline: always fake | 0.4246 | 0.5000 | 1.0000 | 0.0000 | 0.0000 | - |
-| baseline: reuters substring | 0.4246 | 0.5000 | 1.0000 | 0.0000 | 0.0000 | - |
-
 **Out of domain.** 6 real articles from BBC, the Guardian, NPR, Al Jazeera and The Hindu, published in December 2026, scored with the ISOT models trained on articles before 2017-06-01. Share called Real: logistic_regression 0%, multinomial_nb 50%, sgd_hinge 0%, random_forest 17%.
 <!-- RESULTS:END -->
 
@@ -166,15 +122,6 @@ Two of the splits in the table are there to test this: articles held out by date
 and whole subject groups held out. The out-of-domain row scores six real articles
 from BBC, the Guardian, NPR, Al Jazeera and The Hindu, published in December 2026.
 
-## A second corpus: LIAR
-
-`train.py --dataset liar` runs the same pipeline over LIAR (Wang, ACL 2017):
-12,755 short political statements, each fact-checked by PolitiFact, both classes
-from the same 3,308 speakers. Its three splits are in the results table above
-(official, pooled random, held out by speaker). The scripts are
-`scripts/prepare_liar.py` and the same `train.py`; `predict.py --dataset liar`
-scores a claim with those models.
-
 ## Data
 
 **ISOT** (Ahmed, Traore, Saad, University of Victoria, 2017): 44,898 articles,
@@ -185,23 +132,13 @@ unless the SHA-256 matches: `Fake.csv` `bebf8bcfe95678bf2c732bf413a2ce5f621af010
 (21,417 rows). After dropping short rows and exact duplicates, 38,591 rows are used
 (17,396 fake, 21,195 real), dated 2015-03-31 to 2018-02-19.
 
-**LIAR** (Wang, "Liar, Liar Pants on Fire", ACL 2017): 12,807 statements with six
-PolitiFact ratings. The zip ships its own terms: research use only, original
-sources retain copyright, cite the paper. `scripts/prepare_liar.py` downloads it
-from UCSB and checks the SHA-256 `611c1addad919743dde15822b87a60bfb760d8f85597f25289e34621800654c7`.
-12,755 statements survive the minimum-length filter. The six ratings are collapsed
-to binary as true / mostly-true / half-true against barely-true / false /
-pants-fire; the six-way label is kept in `data/liar.csv` so it can be regrouped.
-
 **What was dropped and why.** The earlier version also merged `bbc_news.csv` and
 `fake2.csv`. Neither has a traceable source, and their labels (everything the BBC
-publishes is real, everything in an unidentified `fake2` is fake) do not hold. The
-speaker, job, state, party and historical fact-check counts in LIAR are never used
-as features, because they would leak the label; they exist for the by-speaker split.
+publishes is real, everything in an unidentified `fake2` is fake) do not hold.
 
-**Samples.** `data/sample.csv` (1,000 ISOT rows) and `data/sample_liar.csv` (500
-LIAR rows) are committed for smoke tests, seed 42. `data/ood_real_news.csv` holds
-six short excerpts from current reporting with their URLs, every row Real.
+**Samples.** `data/sample.csv` (1,000 rows, seed 42) is committed for smoke tests.
+`data/ood_real_news.csv` holds six short excerpts from current reporting with their
+URLs, every row Real.
 
 ## Layout
 
@@ -211,7 +148,6 @@ six short excerpts from current reporting with their URLs, every row Real.
 | `train.py` | trains and scores any dataset and split, writes `metrics.json`, `--style-probe` adds the character model |
 | `scripts/diagnose.py` | the subject rule, the date rule, the top tokens, the CMS artefacts |
 | `scripts/prepare_data.py` | builds `data/processed.csv` from the ISOT files, checksum pinned |
-| `scripts/prepare_liar.py` | builds `data/liar.csv` from the LIAR zip, checksum pinned |
 | `scripts/ood_check.py` | scores current non-wire articles with the ISOT models |
 | `scripts/render_results.py` | rewrites the results block from `metrics.json` |
 | `predict.py`, `app.py`, `templates/index.html` | CLI and Flask page over the saved models |
@@ -219,8 +155,7 @@ six short excerpts from current reporting with their URLs, every row Real.
 
 ## Evaluation design
 
-Three splits per dataset, each with its own vectoriser fitted on the training rows
-only. Baselines sit in every table: the majority class, always-real, always-fake,
+Three splits, each with its own vectoriser fitted on the training rows only. Baselines sit in every table: the majority class, always-real, always-fake,
 and the `(Reuters)` substring rule. The baselines read the raw text, including the
 dateline the models never see, which is why they are in the table.
 
@@ -228,9 +163,6 @@ dateline the models never see, which is why they are in the table.
 - **ISOT temporal**: train before 2017-06-01, test after.
 - **ISOT topic**: whole subject groups held out, so the model is scored on sections
   it never saw.
-- **LIAR official**: the corpus's own train and test files.
-- **LIAR random**: all statements pooled, 75/25 stratified.
-- **LIAR by speaker**: no speaker appears on both sides.
 
 Accuracy is reported with balanced accuracy and per-class recall, because the test
 sets are not balanced: the temporal split is 80% real, the topic split 87%.
@@ -240,10 +172,6 @@ sets are not balanced: the temporal split is 80% real, the topic split 87%.
 - The corpus is 2016-17 US political news from a fixed set of outlets. Nothing here
   transfers to other languages, outlets or periods, and the out-of-domain row shows
   what happens.
-- LIAR statements are short claims, not articles. A model trained on them does not
-  transfer to scoring a news article.
-- The binary collapse of the LIAR ratings treats "half-true" as true. The six-way
-  labels are kept in `data/liar.csv` so it can be changed.
 - Random forest is the slowest model at 44 s and the weakest on both held-out
   splits. It is kept because the page shows all four.
 - `data/sample.csv` is for smoke tests. Numbers from it are not reportable.
@@ -260,7 +188,6 @@ sets are not balanced: the temporal split is 80% real, the topic split 87%.
 - Gradient boosting replaced by the linear baselines it was hiding: it had not
   finished after two minutes against 30 to 49 seconds for random forest, and scored
   below it.
-- ISOT only, checksum pinned, plus the diagnostics; LIAR added as a second corpus
-  through the same pipeline.
+- ISOT only, checksum pinned, with the diagnostics as a section of the README.
 - `requirements.txt` pinned, verified by installing into a clean venv and running
   the quickstart from a fresh clone.

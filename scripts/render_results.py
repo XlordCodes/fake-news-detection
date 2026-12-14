@@ -15,12 +15,9 @@ START = "<!-- RESULTS:START -->"
 END = "<!-- RESULTS:END -->"
 
 TITLES = {
-    "isot/random": "ISOT, random 75/25 split (the old setup, kept for comparison)",
+    "isot/random": "ISOT, random 75/25 split",
     "isot/temporal": "ISOT, later articles held out by date",
     "isot/topic": "ISOT, unseen subject groups held out",
-    "liar/official": "LIAR, its own train and test files",
-    "liar/random": "LIAR, all statements pooled, random 75/25",
-    "liar/by_speaker": "LIAR, held out by speaker",
 }
 
 
@@ -50,7 +47,7 @@ def main() -> None:
     metrics = json.loads(METRICS.read_text())
     lines = []
 
-    for dataset in ("isot", "liar"):
+    for dataset in ("isot",):
         meta = metrics.get("datasets", {}).get(dataset)
         if not meta:
             continue
@@ -58,8 +55,6 @@ def main() -> None:
         extra = ""
         if meta.get("date_min"):
             extra = f", published {meta['date_min']} to {meta['date_max']}"
-        if meta.get("speakers"):
-            extra = f", {meta['speakers']} speakers"
         lines.append(
             f"**{dataset.upper()}**, {meta['corpus']}: {meta['rows_used']:,} rows "
             f"({counts.get('0', 0):,} fake, {counts.get('1', 0):,} real{extra})."
